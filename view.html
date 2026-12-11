@@ -80,15 +80,36 @@
       });
       vid.addEventListener("error", () => showError("Video not found for this card."));
 
+      let ready = false;
+      window.addEventListener("unhandledrejection", (e) => {
+        if (!ready) showError("Error: " + (e.reason && e.reason.message ? e.reason.message : e.reason));
+      });
+
       startBtn.addEventListener("click", async () => {
         startBtn.disabled = true;
         startBtn.textContent = "Starting…";
-        // Unlock video with sound (iPhone needs a tap first)
-        try { await vid.play(); vid.pause(); } catch (e) {}
-        scene.systems["mindar-image-system"].start();
+        // Unlock video with sound (iPhone needs a tap first). Don't wait for it.
+        vid.play().then(() => vid.pause()).catch(() => {});
+
+        // Check the AR file exists before starting
+        try {
+          const r = await fetch(base + "target.mind", { cache: "no-store" });
+          if (!r.ok) { showError(`AR file not found (${r.status}): ${base}target.mind. Check the folder and file name on GitHub.`); return; }
+        } catch (e) { showError("Could not load the AR file. Check your internet."); return; }
+
+        if (!scene.hasLoaded) await new Promise(r => scene.addEventListener("loaded", r, { once: true }));
+        const sys = scene.systems["mindar-image-system"];
+        if (!sys) { showError("AR library did not load. Check your internet and reload."); return; }
+        startBtn.textContent = "Starting camera…";
+        sys.start();
+
+        setTimeout(() => {
+          if (!ready) { errorEl.textContent = "Still loading… slow phones can take up to 30 seconds. If it stays like this, reload the page."; errorEl.style.display = "block"; }
+        }, 20000);
       });
 
       scene.addEventListener("arReady", () => {
+        ready = true;
         document.getElementById("overlay").style.display = "none";
         hint.style.display = "block";
       });

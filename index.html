@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AR Invitation Cards – Your card comes alive!</title>
+  <meta name="description" content="AR wedding, birthday and function invitations. Guests scan the card and your video plays on it." />
+  <style>
+    :root { --plum: #5a1846; --rose: #b8336a; --gold: #ffd36e; --ink: #241020; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fffaf5; line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header { background: linear-gradient(160deg, #2b0f3a, var(--plum) 55%, var(--rose)); color: #fff; padding: 22px 0 70px; }
+    nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 800; font-size: 22px; letter-spacing: .5px; }
+    .logo span { color: var(--gold); }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; margin-top: 50px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 0 0 14px; }
+    .hero .ta { color: var(--gold); font-size: 20px; margin: 0 0 18px; }
+    .hero p { opacity: .9; font-size: 18px; }
+    .btn { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 800; padding: 14px 28px; border-radius: 999px; text-decoration: none; margin-top: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+    .btn.alt { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); box-shadow: none; margin-left: 8px; }
+    .phone { background: #111; border-radius: 32px; padding: 12px; max-width: 290px; margin: 0 auto; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    .phone video, .phone .ph { width: 100%; aspect-ratio: 9/16; border-radius: 22px; display: block; object-fit: cover; background: #2b0f3a; }
+    .phone .ph { display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 20px; font-size: 15px; opacity: .8; }
+    section { padding: 64px 0; }
+    h2 { font-size: 32px; text-align: center; margin: 0 0 10px; color: var(--plum); }
+    .sub { text-align: center; color: #6b5563; margin: 0 auto 36px; max-width: 560px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 4px 18px rgba(90,24,70,.08); }
+    .card .n { width: 42px; height: 42px; border-radius: 50%; background: var(--rose); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .tags span { background: #fff; border: 1px solid #ecd9e4; border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+    .price { text-align: center; }
+    .price .amt { font-size: 40px; font-weight: 800; color: var(--rose); margin: 6px 0; }
+    .price ul { text-align: left; padding-left: 20px; color: #4a3a44; }
+    .price.best { border: 3px solid var(--gold); position: relative; }
+    .price.best::before { content: "Most popular"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--gold); padding: 2px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+    .price .btn { box-shadow: none; background: var(--plum); color: #fff; }
+    details { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(90,24,70,.06); }
+    summary { font-weight: 700; cursor: pointer; }
+    .cta { background: linear-gradient(160deg, var(--plum), var(--rose)); color: #fff; text-align: center; border-radius: 24px; padding: 48px 20px; }
+    .cta h2 { color: #fff; }
+    footer { text-align: center; padding: 30px; color: #8a7682; font-size: 14px; }
+    .wa { position: fixed; right: 18px; bottom: 18px; width: 60px; height: 60px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.3); z-index: 9; }
+    .wa svg { width: 32px; height: 32px; fill: #fff; }
+    @media (max-width: 760px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .hero { text-align: center; }
+      .btn.alt { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="logo" id="brand">AR<span>Invite</span></div>
+        <a class="btn alt" style="margin:0;padding:8px 18px" data-wa href="#">Order on WhatsApp</a>
+      </nav>
+      <div class="hero">
+        <div>
+          <h1>Your invitation card comes alive! ✨</h1>
+          <p class="ta">உங்கள் அழைப்பிதழ் உயிர் பெறட்டும்!</p>
+          <p>Guests scan your printed card with their phone, and your video plays right on the card. No app needed.</p>
+          <a class="btn" data-wa href="#">Order now on WhatsApp</a>
+          <a class="btn alt" href="#how">How it works</a>
+        </div>
+        <div class="phone">
+          <!-- Put your phone-recorded demo as demo.mp4 next to this file -->
+          <video id="demo" src="demo.mp4" autoplay muted loop playsinline></video>
+          <div class="ph" id="demoPh" style="display:none">Demo video coming soon 🎬<br/>(add demo.mp4)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Ready in 24 hours. Works on any Android phone or iPhone.</p>
+      <div class="grid">
+        <div class="card"><div class="n">1</div><h3>Send us your photo & video</h3><p>A couple photo, baby photo or shop photo, plus any short video (up to 1 minute).</p></div>
+        <div class="card"><div class="n">2</div><h3>We make your AR card</h3><p>You get a print-ready card design with a QR code. Print it at any shop.</p></div>
+        <div class="card"><div class="n">3</div><h3>Guests scan & enjoy</h3><p>They scan the QR, point the camera at the photo, and your video plays on the card.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>Perfect for</h2>
+      <div class="tags" style="margin-top:20px">
+        <span>💍 Weddings</span><span>💑 Engagements</span><span>🎂 Birthdays</span><span>🏠 House warming</span>
+        <span>👶 Baby shower</span><span>🏪 Shop openings</span><span>💼 Visiting cards</span><span>🎓 Events</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="sub">One-time payment. Your AR card stays live for 1 year.</p>
+      <div class="grid">
+        <div class="card price">
+          <h3>Basic</h3><div class="amt" data-price="basic">₹299</div>
+          <ul><li>1 photo + 1 video</li><li>QR code</li><li>Ready in 24 hours</li></ul>
+          <a class="btn" data-wa data-plan="Basic" href="#">Choose Basic</a>
+        </div>
+        <div class="card price best">
+          <h3>Premium</h3><div class="amt" data-price="premium">₹599</div>
+          <ul><li>Everything in Basic</li><li>Print-ready card design</li><li>Video editing & music</li><li>2 free changes</li></ul>
+          <a class="btn" data-wa data-plan="Premium" href="#">Choose Premium</a>
+        </div>
+        <div class="card price">
+          <h3>For card shops</h3><div class="amt" style="font-size:28px">Bulk price</div>
+          <ul><li>Offer AR to all your customers</li><li>Special per-card rate</li><li>Fast turnaround</li></ul>
+          <a class="btn" data-wa data-plan="Card shop partnership" href="#">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap" style="max-width:720px">
+      <h2>Questions</h2>
+      <details><summary>Do guests need to install an app?</summary><p>No. They just scan the QR code with their phone camera and it opens in the browser.</p></details>
+      <details><summary>Which photo works best?</summary><p>A clear, colourful photo with lots of detail. Very plain or blurry photos don't work well.</p></details>
+      <details><summary>How do I pay?</summary><p>By UPI (GPay, PhonePe, Paytm). We start after payment and deliver within 24 hours.</p></details>
+      <details><summary>Can I change the video later?</summary><p>Yes. Premium includes 2 free changes, and the printed card stays the same.</p></details>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Make your function unforgettable 🎉</h2>
+        <p>Send us a message and we'll make your AR card today.</p>
+        <a class="btn" data-wa href="#">Order on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© <span id="yr"></span> <span id="brandFoot">ARInvite</span> · Made in Tamil Nadu</footer>
+
+  <a class="wa" data-wa href="#" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9.9 3.9.8a3.3 3.3 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <script>
+    // ====== EDIT THESE ======
+    const CONFIG = {
+      brand: "ARDimensions",              // your brand name
+      whatsapp: "918428551996",       // your WhatsApp number with 91, no + or spaces
+      priceBasic: "₹299",
+      pricePremium: "₹599",
+    };
+    // ========================
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    document.getElementById("brandFoot").textContent = CONFIG.brand;
+    if (CONFIG.brand !== "ARInvite") document.getElementById("brand").textContent = CONFIG.brand;
+    document.title = CONFIG.brand + " – AR Invitation Cards";
+    document.querySelector('[data-price="basic"]').textContent = CONFIG.priceBasic;
+    document.querySelector('[data-price="premium"]').textContent = CONFIG.pricePremium;
+    document.querySelectorAll("[data-wa]").forEach(a => {
+      const plan = a.dataset.plan ? ` (${a.dataset.plan})` : "";
+      const msg = `Hi! I want an AR invitation card${plan}.`;
+      a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+      a.target = "_blank";
+    });
+    const demo = document.getElementById("demo");
+    demo.addEventListener("error", () => { demo.style.display = "none"; document.getElementById("demoPh").style.display = "flex"; });
+  </script>
+</body>
+</html>

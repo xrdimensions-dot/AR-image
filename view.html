@@ -40,7 +40,7 @@
   <script>
     // Each card lives in: cards/<id>/target.mind  and  cards/<id>/video.mp4
     const params = new URLSearchParams(location.search);
-    const id = (params.get("id") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+    const id = (params.get("id") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
     const base = "cards/" + id + "/";
 
     const errorEl = document.getElementById("error");

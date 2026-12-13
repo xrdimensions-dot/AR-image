@@ -7,7 +7,8 @@
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; background: #000; }
+    /* No background here: MindAR puts the camera feed behind the page (z-index -2), a body background would hide it */
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
     #overlay {
       position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center;

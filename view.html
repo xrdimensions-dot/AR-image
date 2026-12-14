@@ -76,9 +76,17 @@
       const hint = document.getElementById("hint");
 
       // Fit the video plane to the video's real shape
-      vid.addEventListener("loadedmetadata", () => {
-        if (vid.videoWidth) screen.setAttribute("height", vid.videoHeight / vid.videoWidth);
-      });
+      // Fit the plane to the video's real shape (portrait or landscape).
+      // The video may already have loaded before this runs, so check now AND listen.
+      function fitVideo() {
+        if (vid.videoWidth && vid.videoHeight) {
+          screen.setAttribute("width", 1);
+          screen.setAttribute("height", vid.videoHeight / vid.videoWidth);
+        }
+      }
+      if (vid.readyState >= 1) fitVideo();
+      vid.addEventListener("loadedmetadata", fitVideo);
+      vid.addEventListener("playing", fitVideo);
       vid.addEventListener("error", () => showError("Video not found for this card."));
 
       let ready = false;

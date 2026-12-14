@@ -11,85 +11,157 @@
     h1 { margin-top: 0; color: #5a1846; }
     .step { background: #fff; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
     .step h2 { margin: 0 0 10px; font-size: 18px; }
-    label { display: block; font-weight: 600; margin: 10px 0 4px; }
-    input[type=text] { width: 100%; padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; }
+    input[type=text], input[type=password] { width: 100%; padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+    .row { display: flex; gap: 12px; } .row > div { flex: 1; }
     button { background: #b8336a; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+    button.big { width: 100%; padding: 16px; font-size: 18px; background: #5a1846; }
+    button.ghost { background: #eee; color: #333; }
     button:disabled { opacity: .45; cursor: default; }
     .muted { color: #777; font-size: 13px; }
-    #preview { max-width: 220px; border-radius: 8px; display: none; margin-top: 10px; }
+    #preview { max-width: 200px; border-radius: 8px; display: none; margin-top: 10px; }
+    #vpreview { max-width: 200px; max-height: 260px; border-radius: 8px; display: none; margin-top: 10px; }
     progress { width: 100%; height: 14px; margin-top: 10px; display: none; }
+    #log { font-family: monospace; font-size: 13px; background: #f3eef5; padding: 10px; border-radius: 8px; white-space: pre-wrap; display: none; }
     #link { word-break: break-all; font-family: monospace; background: #f3eef5; padding: 8px; border-radius: 6px; display: none; }
     canvas { max-width: 100%; border: 1px solid #ddd; border-radius: 8px; margin-top: 10px; display: none; }
-    .ok { color: #1a7f37; font-weight: 600; }
+    .ok { color: #1a7f37; font-weight: 600; } .bad { color: #c0392b; font-weight: 600; }
+    details summary { cursor: pointer; font-weight: 600; }
   </style>
 </head>
 <body>
   <h1>🛠️ AR Card Maker</h1>
-  <p class="muted">Your private tool for making a customer's card. Don't share this page link.</p>
+  <p class="muted">Your private tool. Don't share this page or use it on someone else's computer.</p>
 
   <div class="step">
-    <h2>1. Card details</h2>
-    <label>Card ID (short, no spaces, e.g. priya-wedding)</label>
-    <input id="cardId" type="text" placeholder="priya-wedding" />
-    <label>Your website address</label>
+    <h2>⚙️ Settings (one time, saved on this computer)</h2>
+    <label>Website address</label>
     <input id="siteUrl" type="text" placeholder="https://magicscan.in" />
-    <p class="muted">The site address is remembered on this computer.</p>
+    <div class="row">
+      <div><label>GitHub user</label><input id="ghOwner" type="text" placeholder="xrdimensions-dot" /></div>
+      <div><label>Repo name</label><input id="ghRepo" type="text" placeholder="AR-image" /></div>
+    </div>
+    <label>GitHub token (Contents: read & write, this repo only)</label>
+    <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" />
+    <button class="ghost" id="forgetBtn">Forget token on this computer</button>
+    <p class="muted">The token is stored only in this browser. Never paste it anywhere else or send it to anyone.</p>
   </div>
 
   <div class="step">
-    <h2>2. Photo → AR target file</h2>
-    <input id="photo" type="file" accept="image/*" />
-    <img id="preview" alt="" />
-    <br />
-    <button id="compileBtn" disabled>Make target.mind</button>
+    <h2>1. Customer card</h2>
+    <label>Card ID (small letters, no spaces, e.g. priya-wedding)</label>
+    <input id="cardId" type="text" placeholder="priya-wedding" />
+    <div class="row">
+      <div>
+        <label>Photo (printed on the card)</label>
+        <input id="photo" type="file" accept="image/*" />
+        <img id="preview" alt="" />
+      </div>
+      <div>
+        <label>Video (MP4, under ~20 MB)</label>
+        <input id="video" type="file" accept="video/mp4,video/*" />
+        <video id="vpreview" muted playsinline controls></video>
+        <p class="muted" id="vinfo"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2>2. Create & publish</h2>
+    <button class="big" id="publishBtn">🚀 Create card & upload to GitHub</button>
     <progress id="prog" max="100" value="0"></progress>
-    <p id="compileMsg"></p>
+    <p id="log"></p>
   </div>
 
   <div class="step">
-    <h2>3. QR code + printable card</h2>
-    <button id="qrBtn">Make QR + card image</button>
+    <h2>3. QR + printable card</h2>
     <p id="link"></p>
     <canvas id="cardCanvas"></canvas>
     <br />
-    <button id="dlQr" disabled>Download QR only</button>
+    <button id="qrBtn" class="ghost">Remake QR + card only</button>
+    <button id="dlQr" disabled>Download QR</button>
     <button id="dlCard" disabled>Download printable card</button>
   </div>
 
-  <div class="step">
-    <h2>4. Upload to GitHub</h2>
-    <p>Make a folder (all small letters!) <b>cards/<span class="cid">your-id</span>/</b> in your repo and put in it:</p>
-    <ul>
-      <li><b>target.mind</b> (from step 2)</li>
-      <li><b>video.mp4</b> (the customer's video, compressed to 720p, under ~15 MB)</li>
-    </ul>
-    <p>Wait 1–2 minutes after uploading, then scan the QR to test.</p>
-  </div>
+  <details class="step">
+    <summary>Manual mode (no token): just download target.mind</summary>
+    <button id="compileOnlyBtn">Make target.mind and download</button>
+    <p class="muted">Then upload target.mind and video.mp4 to cards/&lt;card-id&gt;/ on GitHub yourself.</p>
+  </details>
 
   <script>
     const $ = (s) => document.getElementById(s);
-    const cleanId = () => $("cardId").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "-");
+    const store = {
+      get: (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+      set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+      del: (k) => { try { localStorage.removeItem(k); } catch (e) {} },
+    };
+
+    // ---------- settings ----------
+    $("siteUrl").value = store.get("arSite") || "https://magicscan.in";
+    $("ghOwner").value = store.get("ghOwner") || "xrdimensions-dot";
+    $("ghRepo").value  = store.get("ghRepo")  || "AR-image";
+    $("ghToken").value = store.get("ghToken");
+    ["siteUrl", "ghOwner", "ghRepo", "ghToken"].forEach(id => $(id).addEventListener("change", () => {
+      const key = { siteUrl: "arSite", ghOwner: "ghOwner", ghRepo: "ghRepo", ghToken: "ghToken" }[id];
+      store.set(key, id === "siteUrl" ? siteUrl() : $(id).value.trim());
+    }));
+    $("forgetBtn").addEventListener("click", () => { store.del("ghToken"); $("ghToken").value = ""; alert("Token removed from this computer."); });
+
+    const cleanId = () => $("cardId").value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
     const siteUrl = () => {
       let u = $("siteUrl").value.trim().replace(/\/+$/, "");
-      if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;   // add https:// if missing
-      return u.replace(/^http:\/\//i, "https://");               // camera needs https
+      if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+      return u.replace(/^http:\/\//i, "https://");
     };
-    try { $("siteUrl").value = localStorage.getItem("arSite") || ""; } catch (e) {}
-    $("siteUrl").addEventListener("change", () => { try { localStorage.setItem("arSite", siteUrl()); } catch (e) {} });
-    $("cardId").addEventListener("input", () => document.querySelectorAll(".cid").forEach(e => e.textContent = cleanId() || "your-id"));
 
-    let photoImg = null;
+    // ---------- file pickers ----------
+    let photoImg = null, videoFile = null;
     $("photo").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const img = new Image();
-      img.onload = () => { photoImg = img; $("preview").src = img.src; $("preview").style.display = "block"; $("compileBtn").disabled = false; };
+      img.onload = () => { photoImg = img; $("preview").src = img.src; $("preview").style.display = "block"; };
       img.src = URL.createObjectURL(file);
     });
+    $("video").addEventListener("change", (e) => {
+      videoFile = e.target.files[0] || null; if (!videoFile) return;
+      const v = $("vpreview"); v.src = URL.createObjectURL(videoFile); v.style.display = "block";
+      const mb = videoFile.size / 1048576;
+      v.onloadedmetadata = () => {
+        $("vinfo").innerHTML = `${v.videoWidth}×${v.videoHeight}, ${mb.toFixed(1)} MB` +
+          (mb > 25 ? ' <span class="bad">— too big, compress to 720p first</span>' : "");
+      };
+    });
 
-    function download(blob, name) {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    // ---------- helpers ----------
+    function log(msg, cls) {
+      const el = $("log"); el.style.display = "block";
+      el.innerHTML += (cls ? `<span class="${cls}">${msg}</span>` : msg) + "\n";
+    }
+    function download(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
+    function toBase64(blob) {
+      return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(String(r.result).split(",")[1]);
+        r.onerror = () => rej(r.error);
+        r.readAsDataURL(blob);
+      });
+    }
+
+    async function ghPut(path, blob, message) {
+      const owner = $("ghOwner").value.trim(), repo = $("ghRepo").value.trim(), token = $("ghToken").value.trim();
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = { Authorization: `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28" };
+      // If the file already exists we need its sha to replace it
+      let sha;
+      const head = await fetch(url, { headers: { ...headers, Accept: "application/vnd.github.object" }, cache: "no-store" });
+      if (head.ok) sha = (await head.json()).sha;
+      else if (head.status === 401) throw new Error("Token is wrong or expired.");
+      else if (head.status === 403) throw new Error("Token has no permission for this repo.");
+      const body = { message, content: await toBase64(blob) };
+      if (sha) body.sha = sha;
+      const r = await fetch(url, { method: "PUT", headers: { ...headers, Accept: "application/vnd.github+json" }, body: JSON.stringify(body) });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(`${path}: ${r.status} ${j.message || ""}`); }
     }
 
     // ---------- QR + printable card ----------
@@ -103,17 +175,13 @@
         if (qr.isDark(r, col)) g.fillRect((col + margin) * cell, (r + margin) * cell, cell, cell);
       return c;
     }
-
-    $("qrBtn").addEventListener("click", () => {
+    function makeQrAndCard() {
       const id = cleanId(), site = siteUrl();
-      if (!id || !site) { alert("Fill in Card ID and website address first."); return; }
-      if (!/^https:\/\/[^\/]+\.[a-z]{2,}/i.test(site)) { alert("Website address looks wrong. Use the full address, like https://magicscan.in"); return; }
-      $("siteUrl").value = site;
+      if (!id) { alert("Fill in the Card ID first."); return false; }
+      if (!/^https:\/\/[^\/]+\.[a-z]{2,}/i.test(site)) { alert("Website address looks wrong. Use the full address, like https://magicscan.in"); return false; }
       const url = `${site}/view.html?id=${id}`;
       $("link").textContent = url; $("link").style.display = "block";
       qrCanvas = makeQrCanvas(url, 1000);
-
-      // Printable card: photo on top, QR + instructions below
       const W = 1200, c = $("cardCanvas"), g = c.getContext("2d");
       const photoH = photoImg ? Math.round(W * photoImg.height / photoImg.width) : 0;
       c.width = W; c.height = photoH + 420;
@@ -127,31 +195,64 @@
       g.fillText("at the photo above ✨", 450, photoH + 275);
       c.style.display = "block";
       $("dlQr").disabled = false; $("dlCard").disabled = false;
-      if (!photoImg) alert("Tip: choose the photo in step 2 to include it on the printable card.");
-    });
+      return true;
+    }
+    $("qrBtn").addEventListener("click", makeQrAndCard);
     $("dlQr").addEventListener("click", () => qrCanvas.toBlob(b => download(b, `qr-${cleanId()}.png`)));
     $("dlCard").addEventListener("click", () => $("cardCanvas").toBlob(b => download(b, `card-${cleanId()}.png`)));
+
+    // exposed for the module script below
+    window.maker = { $, log, ghPut, makeQrAndCard, cleanId, siteUrl, download,
+      get photoImg() { return photoImg; }, get videoFile() { return videoFile; } };
   </script>
 
   <script type="module">
     import { Compiler } from "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js";
-    const $ = (s) => document.getElementById(s);
-    $("compileBtn").addEventListener("click", async () => {
-      const img = $("preview");
-      $("compileBtn").disabled = true; $("prog").style.display = "block"; $("prog").value = 0;
-      $("compileMsg").textContent = "Compiling… this takes 10–60 seconds, keep this tab open.";
+    const m = window.maker, $ = m.$;
+
+    async function compileTarget() {
+      $("prog").style.display = "block"; $("prog").value = 0;
+      const compiler = new Compiler();
+      await compiler.compileImageTargets([$("preview")], (p) => { $("prog").value = p; });
+      return new Blob([await compiler.exportData()]);
+    }
+
+    $("publishBtn").addEventListener("click", async () => {
+      const id = m.cleanId();
+      $("log").innerHTML = "";
+      if (!id) return alert("Fill in the Card ID.");
+      if (!m.photoImg) return alert("Choose the photo.");
+      if (!m.videoFile) return alert("Choose the video.");
+      if (!$("ghToken").value.trim()) return alert("Paste your GitHub token in Settings first.");
+      if (m.videoFile.size > 90 * 1048576) return alert("Video is too big for GitHub. Compress it to 720p first.");
+      $("cardId").value = id;
+      $("publishBtn").disabled = true;
       try {
-        const compiler = new Compiler();
-        await compiler.compileImageTargets([img], (p) => { $("prog").value = p; });
-        const data = await compiler.exportData();
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([data])); a.download = "target.mind"; a.click();
-        $("compileMsg").innerHTML = '<span class="ok">✅ target.mind downloaded.</span>';
+        m.log("1/4 Making AR target from the photo… (10–60 s)");
+        const mind = await compileTarget();
+        m.log("    ✓ target.mind ready", "ok");
+        m.log("2/4 Uploading target.mind…");
+        await m.ghPut(`cards/${id}/target.mind`, mind, `Add card ${id}: target`);
+        m.log("    ✓ uploaded", "ok");
+        m.log(`3/4 Uploading video (${(m.videoFile.size / 1048576).toFixed(1)} MB)… please wait`);
+        await m.ghPut(`cards/${id}/video.mp4`, m.videoFile, `Add card ${id}: video`);
+        m.log("    ✓ uploaded", "ok");
+        m.log("4/4 Making QR + printable card…");
+        m.makeQrAndCard();
+        m.log("✅ Done! Wait 1–2 minutes for the site to update, then scan the QR to test.", "ok");
       } catch (e) {
         console.error(e);
-        $("compileMsg").textContent = "Something went wrong: " + e.message;
+        m.log("❌ " + e.message, "bad");
       }
-      $("compileBtn").disabled = false;
+      $("publishBtn").disabled = false;
+    });
+
+    $("compileOnlyBtn").addEventListener("click", async () => {
+      if (!m.photoImg) return alert("Choose the photo first.");
+      $("compileOnlyBtn").disabled = true;
+      try { m.download(await compileTarget(), "target.mind"); }
+      catch (e) { alert("Something went wrong: " + e.message); }
+      $("compileOnlyBtn").disabled = false;
     });
   </script>
 </body>

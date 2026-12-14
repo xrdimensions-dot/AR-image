@@ -32,7 +32,7 @@
     <label>Card ID (short, no spaces, e.g. priya-wedding)</label>
     <input id="cardId" type="text" placeholder="priya-wedding" />
     <label>Your website address</label>
-    <input id="siteUrl" type="text" placeholder="https://yourname.github.io/ar-invite" />
+    <input id="siteUrl" type="text" placeholder="https://magicscan.in" />
     <p class="muted">The site address is remembered on this computer.</p>
   </div>
 
@@ -69,7 +69,11 @@
   <script>
     const $ = (s) => document.getElementById(s);
     const cleanId = () => $("cardId").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "-");
-    const siteUrl = () => $("siteUrl").value.trim().replace(/\/+$/, "");
+    const siteUrl = () => {
+      let u = $("siteUrl").value.trim().replace(/\/+$/, "");
+      if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;   // add https:// if missing
+      return u.replace(/^http:\/\//i, "https://");               // camera needs https
+    };
     try { $("siteUrl").value = localStorage.getItem("arSite") || ""; } catch (e) {}
     $("siteUrl").addEventListener("change", () => { try { localStorage.setItem("arSite", siteUrl()); } catch (e) {} });
     $("cardId").addEventListener("input", () => document.querySelectorAll(".cid").forEach(e => e.textContent = cleanId() || "your-id"));
@@ -103,6 +107,8 @@
     $("qrBtn").addEventListener("click", () => {
       const id = cleanId(), site = siteUrl();
       if (!id || !site) { alert("Fill in Card ID and website address first."); return; }
+      if (!/^https:\/\/[^\/]+\.[a-z]{2,}/i.test(site)) { alert("Website address looks wrong. Use the full address, like https://magicscan.in"); return; }
+      $("siteUrl").value = site;
       const url = `${site}/view.html?id=${id}`;
       $("link").textContent = url; $("link").style.display = "block";
       qrCanvas = makeQrCanvas(url, 1000);

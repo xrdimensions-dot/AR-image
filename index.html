@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MagicScan – AR Invitation Cards</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="description" content="AR wedding, birthday and function invitations. Guests scan the card and your video plays on it." />
   <style>
     :root { --plum: #5a1846; --rose: #b8336a; --gold: #ffd36e; --ink: #241020; }
@@ -50,6 +52,8 @@
       .hero, .grid { grid-template-columns: 1fr; }
       .hero { text-align: center; }
       .btn.alt { margin-left: 0; }
+      nav .btn.alt { white-space: nowrap; font-size: 14px; padding: 8px 14px !important; }
+      nav .logo img { height: 46px !important; }
     }
   </style>
 </head>
@@ -57,7 +61,7 @@
   <header>
     <div class="wrap">
       <nav>
-        <div class="logo" id="brand">Magic<span>Scan</span></div>
+        <a class="logo" id="brand" href="/" style="display:block;line-height:0"><img src="logo-web.png" alt="MagicScan – Unfreeze the moment" style="height:60px;width:auto;display:block"></a>
         <a class="btn alt" style="margin:0;padding:8px 18px" data-wa href="#">Order on WhatsApp</a>
       </nav>
       <div class="hero">

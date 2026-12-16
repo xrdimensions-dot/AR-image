@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MagicScan – AR Invitation Cards</title>
+  <title>MagicScan – AR Wedding &amp; Birthday Invitation Cards | Tamil Nadu</title>
+  <meta name="description" content="MagicScan makes AR invitation cards: guests scan your printed wedding, engagement or birthday card and your video plays on it. No app needed. Order on WhatsApp, ready in 24 hours." />
+  <link rel="canonical" href="https://magicscan.in/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://magicscan.in/" />
+  <meta property="og:title" content="MagicScan – Your invitation card comes alive" />
+  <meta property="og:description" content="Guests scan your printed card and your video plays on it. AR invitations for weddings, birthdays and events." />
+  <meta property="og:image" content="https://magicscan.in/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="description" content="AR wedding, birthday and function invitations. Guests scan the card and your video plays on it." />
+  
   <style>
     :root { --plum: #5a1846; --rose: #b8336a; --gold: #ffd36e; --ink: #241020; }
     * { box-sizing: border-box; }
@@ -166,7 +174,7 @@
     document.getElementById("yr").textContent = new Date().getFullYear();
     document.getElementById("brandFoot").textContent = CONFIG.brand;
     if (CONFIG.brand !== "MagicScan") document.getElementById("brand").textContent = CONFIG.brand;
-    document.title = CONFIG.brand + " – AR Invitation Cards";
+    
     document.querySelector('[data-price="basic"]').textContent = CONFIG.priceBasic;
     document.querySelector('[data-price="premium"]').textContent = CONFIG.pricePremium;
     document.querySelectorAll("[data-wa]").forEach(a => {

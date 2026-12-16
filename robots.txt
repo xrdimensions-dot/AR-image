@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cards/
+
+Sitemap: https://magicscan.in/sitemap.xml

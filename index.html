@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MagicScan – AR Wedding &amp; Birthday Invitation Cards | Tamil Nadu</title>
-  <meta name="description" content="MagicScan makes AR invitation cards: guests scan your printed wedding, engagement or birthday card and your video plays on it. No app needed. Order on WhatsApp, ready in 24 hours." />
+  <title>MagicScan – AR Invitation Cards, Polaroids, Wall Stickers &amp; Photo Frames | Tamil Nadu</title>
+  <meta name="description" content="MagicScan makes AR invitation cards, polaroids, wall stickers and photo frames: scan with any phone and your video plays on the photo. No app needed. Order on WhatsApp." />
   <link rel="canonical" href="https://magicscan.in/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://magicscan.in/" />
-  <meta property="og:title" content="MagicScan – Your invitation card comes alive" />
-  <meta property="og:description" content="Guests scan your printed card and your video plays on it. AR invitations for weddings, birthdays and events." />
+  <meta property="og:title" content="MagicScan – Your photos come alive" />
+  <meta property="og:description" content="AR invitation cards, polaroids, wall stickers and photo frames. Scan with any phone and your video plays on the photo." />
   <meta property="og:image" content="https://magicscan.in/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -41,6 +41,14 @@
     .card { background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 4px 18px rgba(90,24,70,.08); }
     .card .n { width: 42px; height: 42px; border-radius: 50%; background: var(--rose); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
     .card h3 { margin: 0 0 6px; }
+    .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .prod { display: flex; flex-direction: column; }
+    .prod .pi { width: 56px; height: 56px; margin-bottom: 10px; }
+    .prod h3 { margin: 0 0 6px; }
+    .prod p { flex: 1; margin: 0 0 16px; color: #4a3a44; }
+    .prod .btn { box-shadow: none; background: var(--plum); color: #fff; text-align: center; padding: 12px 18px; margin-top: 0; }
+    @media (max-width: 960px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .pgrid { grid-template-columns: 1fr; } }
     .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .tags span { background: #fff; border: 1px solid #ecd9e4; border-radius: 999px; padding: 8px 18px; font-weight: 600; }
     .price { text-align: center; }
@@ -74,11 +82,10 @@
       </nav>
       <div class="hero">
         <div>
-          <h1>Your invitation card comes alive! ✨</h1>
-          <p class="ta">உங்கள் அழைப்பிதழ் உயிர் பெறட்டும்!</p>
-          <p>Guests scan your printed card with their phone, and your video plays right on the card. No app needed.</p>
+          <h1>Your photos come alive! ✨</h1>
+          <p>AR invitation cards, polaroids, wall stickers and photo frames. Scan with any phone and your video plays right on the photo. No app needed.</p>
           <a class="btn" data-wa href="#">Order now on WhatsApp</a>
-          <a class="btn alt" href="#how">How it works</a>
+          <a class="btn alt" href="#products">See products</a>
         </div>
         <div class="phone">
           <!-- Put your phone-recorded demo as demo.mp4 next to this file -->
@@ -89,14 +96,27 @@
     </div>
   </header>
 
+  <section id="products">
+    <div class="wrap">
+      <h2>What we make</h2>
+      <p class="sub">Every print comes with AR. Scan it with any phone and your video plays on the photo.</p>
+      <div class="pgrid">
+        <div class="card prod"><svg class="pi" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#b8336a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="6" width="26" height="36" rx="3"/><path d="M24 17c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7z" fill="#ffd36e" stroke="none"/></svg><h3>AR invitation cards</h3><p>Weddings, engagements, birthdays and functions. Guests scan the card and your video plays on it.</p><a class="btn" href="#pricing">See prices</a></div>
+        <div class="card prod"><svg class="pi" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#b8336a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="2"/><rect x="13" y="10" width="22" height="20" rx="1"/><path d="M24 13.5c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7z" fill="#ffd36e" stroke="none"/></svg><h3>AR polaroids</h3><p>Your favourite photos as polaroid prints that play the video of that moment when scanned.</p><a class="btn" data-wa data-product="AR polaroids" href="#">Ask price</a></div>
+        <div class="card prod"><svg class="pi" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#b8336a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h32v22L30 40H8z"/><path d="M40 30H30v10"/><path d="M24 17c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7z" fill="#ffd36e" stroke="none"/></svg><h3>AR wall stickers</h3><p>Photo stickers for your walls. Scan them any day to relive the memory.</p><a class="btn" data-wa data-product="AR wall stickers" href="#">Ask price</a></div>
+        <div class="card prod"><svg class="pi" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#b8336a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="36" height="36" rx="2"/><rect x="12" y="12" width="24" height="24" rx="1"/><path d="M24 17c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7z" fill="#ffd36e" stroke="none"/></svg><h3>AR photo frames</h3><p>Framed photos for your home or as gifts. Scan the frame and the moment plays again.</p><a class="btn" data-wa data-product="AR photo frames" href="#">Ask price</a></div>
+      </div>
+    </div>
+  </section>
+
   <section id="how">
     <div class="wrap">
       <h2>How it works</h2>
-      <p class="sub">Ready in 24 hours. Works on any Android phone or iPhone.</p>
+      <p class="sub">Works on any Android phone or iPhone.</p>
       <div class="grid">
         <div class="card"><div class="n">1</div><h3>Send us your photo & video</h3><p>A couple photo, baby photo or shop photo, plus any short video (up to 1 minute).</p></div>
-        <div class="card"><div class="n">2</div><h3>We make your AR card</h3><p>You get a print-ready card design with a QR code. Print it at any shop.</p></div>
-        <div class="card"><div class="n">3</div><h3>Guests scan & enjoy</h3><p>They scan the QR, point the camera at the photo, and your video plays on the card.</p></div>
+        <div class="card"><div class="n">2</div><h3>We make your AR print</h3><p>Your card, polaroid, sticker or frame gets the photo plus a QR code that links to your video.</p></div>
+        <div class="card"><div class="n">3</div><h3>Scan & enjoy</h3><p>Scan the QR, point the camera at the photo, and your video plays on it.</p></div>
       </div>
     </div>
   </section>
@@ -106,15 +126,15 @@
       <h2>Perfect for</h2>
       <div class="tags" style="margin-top:20px">
         <span>💍 Weddings</span><span>💑 Engagements</span><span>🎂 Birthdays</span><span>🏠 House warming</span>
-        <span>👶 Baby shower</span><span>🏪 Shop openings</span><span>💼 Visiting cards</span><span>🎓 Events</span>
+        <span>👶 Baby shower</span><span>🏪 Shop openings</span><span>💼 Visiting cards</span><span>🎓 Events</span><span>🎁 Gifts</span><span>🖼️ Home decor</span>
       </div>
     </div>
   </section>
 
   <section id="pricing">
     <div class="wrap">
-      <h2>Simple pricing</h2>
-      <p class="sub">One-time payment. Your AR card stays live for 1 year.</p>
+      <h2>AR invitation card pricing</h2>
+      <p class="sub">One-time payment. Your AR card stays live for 1 year. For polaroids, wall stickers and photo frames, ask for the price on WhatsApp.</p>
       <div class="grid">
         <div class="card price">
           <h3>Basic</h3><div class="amt" data-price="basic">₹299</div>
@@ -140,7 +160,7 @@
       <h2>Questions</h2>
       <details><summary>Do guests need to install an app?</summary><p>No. They just scan the QR code with their phone camera and it opens in the browser.</p></details>
       <details><summary>Which photo works best?</summary><p>A clear, colourful photo with lots of detail. Very plain or blurry photos don't work well.</p></details>
-      <details><summary>How do I pay?</summary><p>By UPI (GPay, PhonePe, Paytm). We start after payment and deliver within 24 hours.</p></details>
+      <details><summary>How do I pay?</summary><p>By UPI (GPay, PhonePe, Paytm). AR invitation cards are ready within 24 hours of payment. For polaroids, wall stickers and photo frames, we share the price and delivery time on WhatsApp.</p></details>
       <details><summary>Can I change the video later?</summary><p>Yes. Premium includes 2 free changes, and the printed card stays the same.</p></details>
     </div>
   </section>
@@ -179,7 +199,7 @@
     document.querySelector('[data-price="premium"]').textContent = CONFIG.pricePremium;
     document.querySelectorAll("[data-wa]").forEach(a => {
       const plan = a.dataset.plan ? ` (${a.dataset.plan})` : "";
-      const msg = `Hi! I want an AR invitation card${plan}.`;
+      const msg = a.dataset.product ? `Hi! I'm interested in ${a.dataset.product}. Please share the price.` : `Hi! I want an AR invitation card${plan}.`;
       a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
       a.target = "_blank";
     });
